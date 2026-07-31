@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mutirão de Plantio de Árvores</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #a1d9f7 0%, #d8f2ff 50%, #ffffff 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Container Principal */
+    .canvas {
+      width: 100%;
+      max-width: 900px;
+      background: linear-gradient(to bottom, #87ceeb 0%, #b0e0e6 45%, #7ec850 45%, #60ab33 60%, #6d4c41 60%, #4e342e 100%);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      padding-top: 20px;
+    }
+
+    /* Sol no Canto Superior */
+    .sun {
+      position: absolute;
+      top: 25px;
+      left: 30px;
+      width: 65px;
+      height: 65px;
+      background: #ffeb3b;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #ffeb3b;
+    }
+
+    /* Cabeçalho / Banner */
+    .header-banner {
+      background: rgba(255, 255, 255, 0.9);
+      max-width: 550px;
+      margin: 0 auto;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-banner h1 {
+      color: #2e7d32;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .header-banner p {
+      color: #555;
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    /* Área das Ilustrações (Superfície) */
+    .scene {
+      height: 220px;
+      position: relative;
+      margin-top: 20px;
+    }
+
+    .character-group {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      height: 100%;
+      padding: 0 40px;
+    }
+
+    .character-item {
+      text-align: center;
+      font-size: 3rem;
+      position: relative;
+      bottom: 5px;
+    }
+
+    .tree-large {
+      font-size: 5rem;
+      position: absolute;
+      left: 15%;
+      bottom: 2px;
+    }
+
+    .tree-adult {
+      font-size: 6rem;
+      position: absolute;
+      right: 22%;
+      bottom: 2px;
+    }
+
+    /* Área da Terra e Raízes (Subsolo) */
+    .subsoil {
+      padding: 30px 20px 20px 20px;
+      position: relative;
+    }
+
+    /* Grid dos Cards Explicativos */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      border-top: 4px solid #4caf50;
+    }
+
+    .info-card.card-water { border-top-color: #2196f3; }
+    .info-card.card-air { border-top-color: #81c784; }
+
+    .card-icon {
+      font-size: 2rem;
+      background: #f0f8f0;
+      padding: 10px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-text h3 {
+      font-size: 0.95rem;
+      color: #2e7d32;
+      margin-bottom: 2px;
+    }
+
+    .card-text p {
+      font-size: 0.75rem;
+      color: #666;
+      line-height: 1.2;
+    }
+
+    /* Lençol Freático (Água no Subsolo) */
+    .water-table {
+      background: rgba(33, 150, 243, 0.4);
+      border: 2px dashed rgba(255, 255, 255, 0.5);
+      height: 35px;
+      border-radius: 20px;
+      margin: 0 auto 15px auto;
+      max-width: 80%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      font-size: 0.8rem;
+    }
+
+    /* Faixa de Rodapé */
+    .footer-tag {
+      background: rgba(255, 255, 255, 0.95);
+      max-width: 450px;
+      margin: 0 auto;
+      padding: 8px 15px;
+      border-radius: 20px;
+      text-align: center;
+      color: #2e7d32;
+      font-weight: bold;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="canvas">
+    <div class="sun"></div>
+
+    <header class="header-banner">
+      <h1>🌱 Mutirão de Plantio de Árvores 🌱</h1>
+      <p>Juntos por um planeta mais verde e saudável!</p>
+    </header>
+
+    <div class="scene">
+      <div class="tree-large">🌳</div>
+      <div class="tree-adult">🌳</div>
+
+      <div class="character-group">
+        <div class="character-item" title="Criança plantando">🧑‍🌾</div>
+        <div class="character-item" title="Professora com muda">👩‍🏫</div>
+        <div class="character-item" title="Criança regando">🧒🏻</div>
+      </div>
+    </div>
+
+    <div class="subsoil">
+      
+      <div class="cards-grid">
+        <div class="info-card">
+          <div class="card-icon">🌱</div>
+          <div class="card-text">
+            <h3>Protege o Solo</h3>
+            <p>Raízes fixam a terra e evitam a erosão.</p>
+          </div>
+        </div>
+
+        <div class="info-card card-water">
+          <div class="card-icon">💧</div>
+          <div class="card-text">
+            <h3>Conserva a Água</h3>
+            <p>Auxilia no ciclo da água e abastece os lençóis.</p>
+          </div>
+        </div>
+
+        <div class="info-card card-air">
+          <div class="card-icon">🍃</div>
+          <div class="card-text">
+            <h3>Purifica o Ar</h3>
+            <p>Absorve CO₂ e libera oxigênio para todos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="water-table">
+        💧 Lençol Freático Subterrâneo 💧
+      </div>
+
+      <div class="footer-tag">
+        🌍 Plante hoje. Colha um futuro melhor amanhã! 🌍
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
